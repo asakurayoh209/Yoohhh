@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our 11th Monthsary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d1030;--plum:#34194d;--blush:#f7d9d2;--peach:#f4a98d;--gold:#f6cf8e;--paper:#fff8ef}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--plum),var(--night) 70%) fixed;color:var(--blush);font-family:'Fraunces',Georgia,serif;line-height:1.7;min-height:100vh;overflow-x:hidden}
+canvas#hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+section{max-width:960px;margin:auto;padding:12vh 24px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-weight:500;font-size:clamp(2.6rem,9vw,5.6rem);line-height:1.05;color:var(--paper)}
+h1 em{font-style:italic;color:var(--peach)}
+.names{font-family:'Caveat',cursive;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--gold);margin-top:1rem}
+.count{display:flex;gap:14px;margin-top:2.5rem;flex-wrap:wrap;justify-content:center}
+.count div{min-width:92px;padding:14px 10px;border:1px solid #f7d9d233;border-radius:60px 60px 18px 18px;background:#ffffff0a}
+.count b{display:block;font-size:2.2rem;font-weight:500;color:var(--paper)}
+.count span{font-size:.9rem;opacity:.75}
+.hint{margin-top:3rem;font-family:'Caveat',cursive;font-size:1.5rem;color:var(--gold);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+/* letter */
+.envelope{display:block;margin:auto;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:center}
+.env-body{width:min(320px,80vw);height:200px;background:var(--peach);border-radius:8px;position:relative;box-shadow:0 20px 40px #0006;transition:transform .4s}
+.env-body::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,#0000001a 50%) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#0000001a 50%) 100% 0/50% 100% no-repeat;border-radius:8px}
+.env-body::after{content:"\2665";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.4rem;color:var(--paper)}
+.envelope:hover .env-body{transform:rotate(-2deg) scale(1.03)}
+.envelope p{margin-top:1rem;font-family:'Caveat',cursive;font-size:1.6rem;color:var(--gold)}
+.letter{max-width:600px;margin:0 auto;background:var(--paper);color:#4a2b3b;padding:clamp(28px,6vw,56px);border-radius:4px;box-shadow:0 24px 60px #0008;transform:rotate(-.6deg);display:none}
+.letter.open{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-3deg)}}
+.letter h2{font-weight:500;font-size:1.7rem;margin-bottom:1rem;color:#8a2f4d}
+.letter p{white-space:pre-line;font-size:1.12rem}
+.letter .sign{font-family:'Caveat',cursive;font-size:2rem;color:#8a2f4d;margin-top:1.5rem;white-space:normal}
+/* gallery */
+h2.title{font-weight:500;font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;color:var(--paper);margin-bottom:3rem}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px 28px}
+.polaroid{background:var(--paper);padding:12px 12px 14px;border-radius:3px;box-shadow:0 14px 30px #0007;transform:rotate(var(--r));transition:transform .25s;cursor:zoom-in;border:0;text-align:center;font:inherit}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.05);outline:3px solid var(--gold);z-index:2}
+.polaroid .ph{aspect-ratio:1;background:linear-gradient(135deg,var(--peach),var(--plum));display:grid;place-items:center;font-size:2.6rem;color:#fff8;overflow:hidden}
+.polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid span{display:block;margin-top:10px;font-family:'Caveat',cursive;font-size:1.4rem;color:#4a2b3b;line-height:1.2}
+dialog{border:0;background:none;max-width:92vw;max-height:92vh;padding:0;color:var(--paper);text-align:center}
+dialog::backdrop{background:#0c0516e6}
+dialog img{max-width:90vw;max-height:78vh;border:10px solid var(--paper);border-radius:3px}
+dialog p{font-family:'Caveat',cursive;font-size:1.7rem;margin-top:10px}
+dialog button{margin-top:6px;background:none;border:1px solid #f7d9d266;color:var(--blush);padding:6px 18px;border-radius:30px;font:inherit;cursor:pointer}
+footer{text-align:center;padding:6vh 24px 10vh;font-family:'Caveat',cursive;font-size:1.7rem;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#editbtn{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--gold);color:#3b1a2b;border:0;border-radius:30px;padding:12px 22px;font:600 1rem 'Fraunces',serif;cursor:pointer;box-shadow:0 8px 24px #0007}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:55;background:var(--paper);color:#3b1a2b;padding:22px 20px 90px;overflow:auto;transform:translateX(105%);transition:transform .3s;font-size:.95rem;line-height:1.4;box-shadow:-12px 0 40px #0008}
+#panel.open{transform:none}
+#panel h3{font-size:1.3rem;margin-bottom:4px}
+#panel p.s{opacity:.7;margin-bottom:14px}
+#panel label{display:block;margin:12px 0 4px;font-weight:600}
+#panel input,#panel textarea{width:100%;padding:9px 10px;border:1px solid #c9a9b3;border-radius:8px;font:inherit;background:#fff}
+#panel textarea{min-height:170px;resize:vertical}
+#panel .row{display:flex;gap:8px;align-items:center;margin:10px 0;padding:8px;background:#fff;border:1px solid #ecd5da;border-radius:10px}
+#panel .row img{width:54px;height:54px;object-fit:cover;border-radius:6px;background:linear-gradient(135deg,var(--peach),var(--plum))}
+#panel .row input{flex:1;min-width:0}
+#panel .row button{border:0;background:#f3e3e6;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:1rem}
+#panel .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#panel .act button,#panel .add{border:0;border-radius:10px;padding:11px 14px;font:600 .95rem 'Fraunces',serif;cursor:pointer;background:#8a2f4d;color:#fff}
+#panel .act button.alt{background:#f3e3e6;color:#3b1a2b}
+#panel .add{display:inline-block;background:var(--peach);color:#3b1a2b}
+#status{margin-top:12px;font-size:.85rem;color:#8a2f4d}
+.polaroid video{width:100%;height:100%;object-fit:cover;display:block}
+.ph.vid{position:relative}
+.ph.vid::after{content:"\25B6";position:absolute;inset:auto 10px 10px auto;width:40px;height:40px;border-radius:50%;background:#fff9;color:#8a2f4d;display:grid;place-items:center;font-size:1rem;padding-left:3px}
+dialog video{max-width:90vw;max-height:78vh;border:10px solid var(--paper);border-radius:3px;display:none;background:#000}
+#panel .row .tv{width:54px;height:54px;border-radius:6px;background:linear-gradient(135deg,var(--peach),var(--plum));display:grid;place-items:center;color:#fff;flex:none}
+</style>
+</head>
+<body>
+<canvas id="hearts" aria-hidden="true"></canvas>
+<main>
+  <section class="hero">
+    <h1 id="title"></h1>
+    <div class="names" id="names"></div>
+    <div class="count" id="count" aria-live="off"></div>
+    <div class="hint">scroll down, there's a letter for you</div>
+  </section>
+
+  <section>
+    <button class="envelope" id="env" aria-label="Open the letter"><div class="env-body"></div><p>tap to open</p></button>
+    <article class="letter" id="letter">
+      <h2 id="ltitle"></h2>
+      <p id="lbody"></p>
+      <p class="sign" id="lsign"></p>
+    </article>
+  </section>
+
+  <section>
+    <h2 class="title" id="gtitle"></h2>
+    <div class="wall" id="wall"></div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+
+<dialog id="dlg"><img alt=""><video controls playsinline></video><p></p><button>close</button></dialog>
+
+<script id="cfg" type="application/json">
+{
+  "herName": "Her Name",
+  "yourName": "Your Name",
+  "startDate": "2026-01-03",
+  "heading": "Happy 11th Monthsary",
+  "headingAccent": "11th",
+  "letterTitle": "Dear love,",
+  "letter": "Eleven months ago, I didn't know how much one person could change my days.\n\nThank you for your patience, your laughs, and for choosing me again every single day.\n\nHere's to every month we've had, and to all the ones we still get to have together.",
+  "signature": "Always yours, Your Name",
+  "galleryTitle": "Our little moments",
+  "footer": "I love you, today and every day.",
+  "photos": [
+    {"src": "photos/1.jpg", "caption": "Where it started"},
+    {"src": "photos/2.jpg", "caption": "My favorite day"},
+    {"src": "photos/3.jpg", "caption": "Just us"},
+    {"src": "photos/4.mp4", "caption": "That silly one"},
+    {"src": "photos/5.jpg", "caption": "Us, as always"},
+    {"src": "photos/6.jpg", "caption": "Many more to come"}
+  ]
+}
+</script>
+<script>
+const SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; // original page, used by Download
+const $ = id => document.getElementById(id);
+// Edit mode shows when you open the file from your computer, or add ?edit to the link.
+const EDIT = location.protocol === "file:" || /[?&]edit\b/.test(location.search);
+const KEY = "monthsary-cfg";
+let CONFIG = JSON.parse($("cfg").textContent);
+if (EDIT) { try { const s = localStorage.getItem(KEY); if (s) CONFIG = JSON.parse(s); } catch (e) {} }
+
+const dlg = $("dlg");
+const isVid = s => /^data:video|\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(s);
+
+function render() {
+  const C = CONFIG;
+  document.title = C.heading + " | " + C.herName;
+  const esc = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  $("title").innerHTML = C.headingAccent && C.heading.includes(C.headingAccent)
+    ? esc(C.heading).replace(esc(C.headingAccent), "<em>" + esc(C.headingAccent) + "</em>") : esc(C.heading);
+  $("names").textContent = C.herName + " & " + C.yourName;
+  $("ltitle").textContent = C.letterTitle;
+  $("lbody").textContent = C.letter;
+  $("lsign").textContent = C.signature;
+  $("gtitle").textContent = C.galleryTitle;
+  $("foot").textContent = C.footer;
+  const wall = $("wall"); wall.innerHTML = "";
+  C.photos.forEach((p, i) => {
+    const b = document.createElement("button");
+    b.className = "polaroid";
+    b.style.setProperty("--r", ((i % 2 ? 1 : -1) * (1 + (i * 7) % 3)) + "deg");
+    b.innerHTML = '<div class="ph">&hearts;</div><span></span>';
+    b.querySelector("span").textContent = p.caption || "";
+    const vid = isVid(p.src), ph = b.querySelector(".ph");
+    if (vid) {
+      const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "metadata";
+      v.onloadeddata = () => { ph.textContent = ""; ph.appendChild(v); ph.classList.add("vid"); b.dataset.ok = 1; };
+      v.src = p.src + (p.src.startsWith("data:") ? "" : "#t=0.1");
+    } else {
+      const img = new Image(); img.alt = p.caption || "Our photo"; img.loading = "lazy";
+      img.onload = () => { ph.textContent = ""; ph.appendChild(img); b.dataset.ok = 1; };
+      img.src = p.src;
+    }
+    b.onclick = () => {
+      if (!b.dataset.ok) return;
+      const di = dlg.querySelector("img"), dv = dlg.querySelector("video");
+      if (vid) { di.style.display = "none"; dv.style.display = "block"; dv.src = p.src; dv.play().catch(() => {}); }
+      else { dv.style.display = "none"; di.style.display = "block"; di.src = p.src; }
+      dlg.querySelector("p").textContent = p.caption || "";
+      dlg.showModal();
+    };
+    wall.appendChild(b);
+  });
+  tick();
+}
+
+function tick() {
+  const s = new Date(CONFIG.startDate + "T00:00:00"), n = new Date();
+  if (isNaN(s)) return;
+  let m = (n.getFullYear() - s.getFullYear()) * 12 + n.getMonth() - s.getMonth();
+  if (n.getDate() < s.getDate()) m--;
+  m = Math.max(m, 0);
+  const a = new Date(s); a.setMonth(s.getMonth() + m);
+  const diff = Math.max(n - a, 0);
+  const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, mi = Math.floor(diff / 6e4) % 60, se = Math.floor(diff / 1e3) % 60;
+  const c = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  $("count").innerHTML = c(m, "months") + c(d, "days") + c(h, "hours") + c(mi, "minutes") + c(se, "seconds");
+}
+setInterval(tick, 1000);
+
+$("env").onclick = () => {
+  $("env").style.display = "none";
+  $("letter").classList.add("open");
+  $("letter").scrollIntoView({ behavior: "smooth", block: "center" });
+};
+dlg.querySelector("button").onclick = () => dlg.close();
+dlg.addEventListener("close", () => { const v = dlg.querySelector("video"); v.pause(); v.removeAttribute("src"); });
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+render();
+
+/* ---------- Editor ---------- */
+if (EDIT) {
+  const fields = [
+    ["herName", "Her name"], ["yourName", "Your name"], ["startDate", "Day you got together", "date"],
+    ["heading", "Main heading"], ["headingAccent", "Word in heading to show in italics"],
+    ["letterTitle", "Letter greeting"], ["letter", "Your message", "area"], ["signature", "Signature"],
+    ["galleryTitle", "Photo section title"], ["footer", "Last line at the bottom"]
+  ];
+  const btn = document.createElement("button"); btn.id = "editbtn"; btn.textContent = "Edit page";
+  const pan = document.createElement("aside"); pan.id = "panel";
+  pan.innerHTML = '<h3>Edit your page</h3><p class="s">Changes show instantly. Press Download when you are done.</p><div id="flds"></div><label>Photos</label><div id="plist"></div><label class="add">Add photos<input id="pick" type="file" accept="image/*" multiple hidden></label> <label class="add">Add video<input id="pickv" type="file" accept="video/*" hidden></label><div class="act"><button id="dl">Download index.html</button><button id="rs" class="alt">Reset</button></div><p id="status"></p>';
+  document.body.append(btn, pan);
+  const status = t => $("status").textContent = t;
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(CONFIG)); status("Saved in this browser."); }
+    catch (e) { status("Too many photos to auto-save here. Press Download to keep your work."); }
+  };
+  const change = () => { render(); save(); };
+
+  fields.forEach(([k, label, t]) => {
+    const l = document.createElement("label"); l.textContent = label;
+    const el = document.createElement(t === "area" ? "textarea" : "input");
+    if (t === "date") el.type = "date";
+    el.value = CONFIG[k] || "";
+    el.oninput = () => { CONFIG[k] = el.value; change(); };
+    $("flds").append(l, el);
+  });
+
+  function drawPhotos() {
+    const box = $("plist"); box.innerHTML = "";
+    CONFIG.photos.forEach((p, i) => {
+      const r = document.createElement("div"); r.className = "row";
+      let im; if (isVid(p.src)) { im = document.createElement("div"); im.className = "tv"; im.textContent = "\u25B6"; } else { im = document.createElement("img"); im.src = p.src; im.alt = ""; }
+      const cap = document.createElement("input"); cap.value = p.caption || ""; cap.placeholder = "Caption";
+      cap.oninput = () => { p.caption = cap.value; change(); };
+      const mk = (txt, fn, title) => { const b = document.createElement("button"); b.textContent = txt; b.title = title; b.onclick = fn; return b; };
+      const mv = d => () => { const j = i + d; if (j < 0 || j >= CONFIG.photos.length) return; [CONFIG.photos[i], CONFIG.photos[j]] = [CONFIG.photos[j], CONFIG.photos[i]]; drawPhotos(); change(); };
+      r.append(im, cap, mk("\u2191", mv(-1), "Move up"), mk("\u2193", mv(1), "Move down"),
+        mk("\u2715", () => { CONFIG.photos.splice(i, 1); drawPhotos(); change(); }, "Remove"));
+      box.appendChild(r);
+    });
+  }
+  drawPhotos();
+
+  const shrink = f => new Promise(res => {
+    const url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", .82));
+    };
+    im.src = url;
+  });
+  $("pick").onchange = async e => {
+    status("Adding photos...");
+    for (const f of e.target.files) CONFIG.photos.push({ src: await shrink(f), caption: "" });
+    e.target.value = ""; drawPhotos(); change();
+  };
+
+  $("pickv").onchange = e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (f.size <= 6 * 1024 * 1024) {
+      const r = new FileReader();
+      r.onload = () => { CONFIG.photos.push({ src: r.result, caption: "" }); drawPhotos(); change(); };
+      r.readAsDataURL(f);
+    } else {
+      CONFIG.photos.push({ src: f.name, caption: "" }); drawPhotos(); change();
+      status('"' + f.name + '" is too big to build in. Upload this video to GitHub in the same folder as index.html.');
+    }
+  };
+
+  btn.onclick = () => { pan.classList.toggle("open"); btn.textContent = pan.classList.contains("open") ? "Close" : "Edit page"; };
+
+  $("dl").onclick = () => {
+    const json = JSON.stringify(CONFIG, null, 2).replace(/</g, "\\u003c");
+    const out = SRC.replace(/(<script id="cfg" type="application\/json">)[\s\S]*?(<\/script>)/, (m, a, b) => a + "\n" + json + "\n" + b);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([out], { type: "text/html" }));
+    a.download = "index.html"; a.click();
+    status("Downloaded. Upload this index.html to GitHub (replace the old one).");
+  };
+  $("rs").onclick = () => { if (confirm("Throw away your edits and start over?")) { localStorage.removeItem(KEY); location.reload(); } };
+}
+
+/* Floating hearts */
+(() => {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const c = $("hearts"), x = c.getContext("2d"); let W, H;
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  const hs = Array.from({ length: 22 }, () => ({ x: Math.random() * W, y: Math.random() * H, s: 8 + Math.random() * 16, v: .2 + Math.random() * .5, p: Math.random() * 6 }));
+  (function loop() {
+    x.clearRect(0, 0, W, H); x.fillStyle = "rgba(244,169,141,.18)";
+    hs.forEach(h => {
+      h.y -= h.v; h.p += .02; if (h.y < -30) { h.y = H + 30; h.x = Math.random() * W; }
+      x.font = h.s + "px serif"; x.fillText("\u2665", h.x + Math.sin(h.p) * 14, h.y);
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
