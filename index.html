@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our 11th Monthsary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d1030;--plum:#34194d;--blush:#f7d9d2;--peach:#f4a98d;--gold:#f6cf8e;--paper:#fff8ef}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--plum),var(--night) 70%) fixed;color:var(--blush);font-family:'Fraunces',Georgia,serif;line-height:1.7;min-height:100vh;overflow-x:hidden}
+canvas#hearts{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+section{max-width:960px;margin:auto;padding:12vh 24px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1{font-weight:500;font-size:clamp(2.6rem,9vw,5.6rem);line-height:1.05;color:var(--paper)}
+h1 em{font-style:italic;color:var(--peach)}
+.names{font-family:'Caveat',cursive;font-size:clamp(1.6rem,5vw,2.4rem);color:var(--gold);margin-top:1rem}
+.count{display:flex;gap:14px;margin-top:2.5rem;flex-wrap:wrap;justify-content:center}
+.count div{min-width:92px;padding:14px 10px;border:1px solid #f7d9d233;border-radius:60px 60px 18px 18px;background:#ffffff0a}
+.count b{display:block;font-size:2.2rem;font-weight:500;color:var(--paper)}
+.count span{font-size:.9rem;opacity:.75}
+.hint{margin-top:3rem;font-family:'Caveat',cursive;font-size:1.5rem;color:var(--gold);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+/* letter */
+.envelope{display:block;margin:auto;cursor:pointer;background:none;border:0;color:inherit;font:inherit;text-align:center}
+.env-body{width:min(320px,80vw);height:200px;background:var(--peach);border-radius:8px;position:relative;box-shadow:0 20px 40px #0006;transition:transform .4s}
+.env-body::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,#0000001a 50%) 0 0/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#0000001a 50%) 100% 0/50% 100% no-repeat;border-radius:8px}
+.env-body::after{content:"\2665";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.4rem;color:var(--paper)}
+.envelope:hover .env-body{transform:rotate(-2deg) scale(1.03)}
+.envelope p{margin-top:1rem;font-family:'Caveat',cursive;font-size:1.6rem;color:var(--gold)}
+.letter{max-width:600px;margin:0 auto;background:var(--paper);color:#4a2b3b;padding:clamp(28px,6vw,56px);border-radius:4px;box-shadow:0 24px 60px #0008;transform:rotate(-.6deg);display:none}
+.letter.open{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-3deg)}}
+.letter h2{font-weight:500;font-size:1.7rem;margin-bottom:1rem;color:#8a2f4d}
+.letter p{white-space:pre-line;font-size:1.12rem}
+.letter .sign{font-family:'Caveat',cursive;font-size:2rem;color:#8a2f4d;margin-top:1.5rem;white-space:normal}
+/* gallery */
+h2.title{font-weight:500;font-size:clamp(1.8rem,5vw,2.8rem);text-align:center;color:var(--paper);margin-bottom:3rem}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px 28px}
+.polaroid{background:var(--paper);padding:12px 12px 14px;border-radius:3px;box-shadow:0 14px 30px #0007;transform:rotate(var(--r));transition:transform .25s;cursor:zoom-in;border:0;text-align:center;font:inherit}
+.polaroid:hover,.polaroid:focus-visible{transform:rotate(0) scale(1.05);outline:3px solid var(--gold);z-index:2}
+.polaroid .ph{aspect-ratio:1;background:linear-gradient(135deg,var(--peach),var(--plum));display:grid;place-items:center;font-size:2.6rem;color:#fff8;overflow:hidden}
+.polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid span{display:block;margin-top:10px;font-family:'Caveat',cursive;font-size:1.4rem;color:#4a2b3b;line-height:1.2}
+dialog{border:0;background:none;max-width:92vw;max-height:92vh;padding:0;color:var(--paper);text-align:center}
+dialog::backdrop{background:#0c0516e6}
+dialog img{max-width:90vw;max-height:78vh;border:10px solid var(--paper);border-radius:3px}
+dialog p{font-family:'Caveat',cursive;font-size:1.7rem;margin-top:10px}
+dialog button{margin-top:6px;background:none;border:1px solid #f7d9d266;color:var(--blush);padding:6px 18px;border-radius:30px;font:inherit;cursor:pointer}
+footer{text-align:center;padding:6vh 24px 10vh;font-family:'Caveat',cursive;font-size:1.7rem;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="hearts" aria-hidden="true"></canvas>
+<main>
+  <section class="hero">
+    <h1 id="title"></h1>
+    <div class="names" id="names"></div>
+    <div class="count" id="count" aria-live="off"></div>
+    <div class="hint">scroll down, there's a letter for you</div>
+  </section>
+
+  <section>
+    <button class="envelope" id="env" aria-label="Open the letter"><div class="env-body"></div><p>tap to open</p></button>
+    <article class="letter" id="letter">
+      <h2 id="ltitle"></h2>
+      <p id="lbody"></p>
+      <p class="sign" id="lsign"></p>
+    </article>
+  </section>
+
+  <section>
+    <h2 class="title" id="gtitle"></h2>
+    <div class="wall" id="wall"></div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+
+<dialog id="dlg"><img alt=""><p></p><button>close</button></dialog>
+
+<script>
+/* ============================================================
+   EDIT THIS PART ONLY: everything on the page comes from here
+   ============================================================ */
+const CONFIG = {
+  herName:   "Her Name",            // her name or nickname
+  yourName:  "Your Name",
+  startDate: "2026-01-03",          // the day you became a couple (YYYY-MM-DD)
+  heading:   "Happy 11th Monthsary",
+  headingAccent: "11th",            // word inside the heading shown in italics (or "")
+  letterTitle: "Dear love,",
+  letter:
+`Eleven months ago, I didn't know how much one person could change my days.
+
+Thank you for your patience, your laughs, and for choosing me again every single day.
+
+Here's to every month we've had, and to all the ones we still get to have together.`,
+  signature: "Always yours, " + "Your Name",
+  galleryTitle: "Our little moments",
+  footer: "I love you, today and every day.",
+  // Put your pictures inside the "photos" folder, then list them here.
+  photos: [
+    { src: "photos/1.jpg", caption: "Where it started" },
+    { src: "photos/2.jpg", caption: "My favorite day" },
+    { src: "photos/3.jpg", caption: "Just us" },
+    { src: "photos/4.jpg", caption: "That silly one" },
+    { src: "photos/5.jpg", caption: "Us, as always" },
+    { src: "photos/6.jpg", caption: "Many more to come" }
+  ]
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+document.title = CONFIG.heading + " | " + CONFIG.herName;
+
+// Heading
+$("title").innerHTML = CONFIG.headingAccent && CONFIG.heading.includes(CONFIG.headingAccent)
+  ? CONFIG.heading.replace(CONFIG.headingAccent, "<em>" + CONFIG.headingAccent + "</em>") : CONFIG.heading;
+$("names").textContent = CONFIG.herName + " & " + CONFIG.yourName;
+$("ltitle").textContent = CONFIG.letterTitle;
+$("lbody").textContent = CONFIG.letter;
+$("lsign").textContent = CONFIG.signature;
+$("gtitle").textContent = CONFIG.galleryTitle;
+$("foot").textContent = CONFIG.footer;
+
+// Time together
+function tick(){
+  const s = new Date(CONFIG.startDate + "T00:00:00"), n = new Date();
+  let m = (n.getFullYear()-s.getFullYear())*12 + n.getMonth()-s.getMonth();
+  if (n.getDate() < s.getDate()) m--;
+  const anchor = new Date(s); anchor.setMonth(s.getMonth()+m);
+  const diff = n - anchor;
+  const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, mi = Math.floor(diff/6e4)%60, se = Math.floor(diff/1e3)%60;
+  const cell = (v,l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  $("count").innerHTML = cell(m,"months")+cell(d,"days")+cell(h,"hours")+cell(mi,"minutes")+cell(se,"seconds");
+}
+tick(); setInterval(tick, 1000);
+
+// Letter
+$("env").onclick = () => {
+  $("env").style.display = "none";
+  $("letter").classList.add("open");
+  $("letter").scrollIntoView({behavior:"smooth", block:"center"});
+};
+
+// Gallery
+const dlg = $("dlg");
+CONFIG.photos.forEach((p,i) => {
+  const b = document.createElement("button");
+  b.className = "polaroid";
+  b.style.setProperty("--r", ((i%2?1:-1)*(1+(i*7)%3)) + "deg");
+  b.innerHTML = `<div class="ph">&hearts;</div><span></span>`;
+  b.querySelector("span").textContent = p.caption || "";
+  const img = new Image(); img.alt = p.caption || "Our photo"; img.loading = "lazy";
+  img.onload = () => { const ph = b.querySelector(".ph"); ph.textContent = ""; ph.appendChild(img); b.dataset.ok = 1; };
+  img.src = p.src;
+  b.onclick = () => {
+    if (!b.dataset.ok) return;
+    dlg.querySelector("img").src = p.src;
+    dlg.querySelector("p").textContent = p.caption || "";
+    dlg.showModal();
+  };
+  $("wall").appendChild(b);
+});
+dlg.querySelector("button").onclick = () => dlg.close();
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+// Floating hearts
+(() => {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const c = $("hearts"), x = c.getContext("2d"); let W, H;
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  const hs = Array.from({length:22}, () => ({x:Math.random()*W, y:Math.random()*H, s:8+Math.random()*16, v:.2+Math.random()*.5, p:Math.random()*6}));
+  (function loop(){
+    x.clearRect(0,0,W,H); x.fillStyle = "rgba(244,169,141,.18)";
+    hs.forEach(h => {
+      h.y -= h.v; h.p += .02; if (h.y < -30) { h.y = H+30; h.x = Math.random()*W; }
+      x.font = h.s + "px serif"; x.fillText("\u2665", h.x + Math.sin(h.p)*14, h.y);
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
